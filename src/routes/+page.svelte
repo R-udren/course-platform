@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Icon from '@iconify/svelte';
 
 	const stats = [
@@ -54,15 +55,15 @@
 
 		<div class="flex flex-col gap-3 sm:flex-row">
 			<a
-				href="/courses"
-				class="inline-flex items-center justify-center gap-2 rounded-[1.15rem] bg-zinc-100 px-5 py-3 font-bold text-zinc-950 shadow-2xl shadow-black/30 transition hover:bg-white"
+				href={resolve('/courses')}
+				class="button-primary inline-flex items-center justify-center gap-2 px-5 py-3"
 			>
 				Explore courses
 				<Icon icon="lucide:arrow-right" width="18" height="18" />
 			</a>
 			<a
-				href="/register"
-				class="inline-flex items-center justify-center rounded-[1.15rem] border border-white/10 bg-white/6 px-5 py-3 font-semibold text-zinc-100 transition hover:bg-white/10"
+				href={resolve('/register')}
+				class="button-muted inline-flex items-center justify-center px-5 py-3"
 			>
 				Create account
 			</a>
@@ -84,7 +85,7 @@
 				</div>
 			</div>
 
-			{#each tracks as track}
+			{#each tracks as track (track.title)}
 				<article
 					class="rounded-[1.7rem] border border-white/8 bg-[#252525]/90 p-4 shadow-xl shadow-black/20"
 				>
@@ -114,7 +115,7 @@
 </section>
 
 <section class="grid gap-3 sm:grid-cols-3">
-	{#each stats as stat}
+	{#each stats as stat (stat.label)}
 		<article class="soft-panel rounded-[1.6rem] p-5">
 			<p class="text-3xl font-black tracking-[-0.04em] text-white">{stat.value}</p>
 			<p class="mt-1 text-sm text-zinc-500">{stat.label} ready for first content slice</p>

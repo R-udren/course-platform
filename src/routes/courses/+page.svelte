@@ -40,9 +40,9 @@
 </section>
 
 <section class="mt-10 grid gap-4 md:grid-cols-2">
-	{#each courses as course}
+	{#each courses as course (course.title)}
 		<article
-			class="soft-panel group relative overflow-hidden rounded-[2rem] p-5 transition hover:-translate-y-0.5 hover:border-white/15"
+			class="soft-panel highlight-card group relative overflow-hidden rounded-[2rem] p-5 transition"
 		>
 			<div
 				class={`absolute top-8 -left-8 size-28 rounded-[2rem] ${course.glow} blur-2xl transition group-hover:opacity-80`}

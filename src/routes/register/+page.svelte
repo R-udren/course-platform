@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { resolve } from '$app/paths';
 	import Icon from '@iconify/svelte';
 	import type { ActionData } from './$types';
 
@@ -74,16 +75,14 @@
 				</p>
 			{/if}
 
-			<button
-				class="flex w-full items-center justify-center gap-2 rounded-[1.15rem] bg-zinc-100 px-5 py-3 font-bold text-zinc-950 shadow-xl shadow-black/30 transition hover:bg-white"
-			>
+			<button class="button-primary flex w-full items-center justify-center gap-2 px-5 py-3">
 				Join platform
 				<Icon icon="lucide:arrow-right" width="18" height="18" />
 			</button>
 
 			<p class="text-center text-sm text-zinc-500">
 				Have account?
-				<a href="/login" class="font-semibold text-zinc-100 hover:text-white">Login</a>
+				<a href={resolve('/login')} class="font-semibold text-zinc-100 hover:text-white">Login</a>
 			</p>
 		</div>
 	</form>

@@ -53,7 +53,7 @@
 </section>
 
 <section class="grid gap-3 sm:grid-cols-3">
-	{#each progress as item}
+	{#each progress as item (item.label)}
 		<article class="soft-panel rounded-[1.6rem] p-5">
 			<p class="text-2xl font-black tracking-[-0.04em] text-white">{item.value}</p>
 			<p class="mt-1 text-sm text-zinc-500">{item.label}</p>
