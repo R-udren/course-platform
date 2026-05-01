@@ -22,6 +22,7 @@ One slice at time. Ship working code. Check before next slice.
 - Better Auth wired.
 - Demo routes exist.
 - DB/auth files exist.
+- Slice 1 real shell done.
 - `bun run check` passes.
 - `bun run lint` passes.
 

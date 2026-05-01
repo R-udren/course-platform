@@ -80,7 +80,7 @@ a {
 .shell-bar {
 	position: relative;
 	border: 1px solid var(--line);
-	border-radius: var(--radius-lg);
+	border-radius: 1.35rem;
 	background: var(--surface);
 	box-shadow: var(--shadow-panel);
 	backdrop-filter: blur(18px);
@@ -90,7 +90,7 @@ a {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-	border-radius: var(--radius-sm);
+	border-radius: 0.875rem;
 	color: var(--muted);
 	transition:
 		background 160ms ease,

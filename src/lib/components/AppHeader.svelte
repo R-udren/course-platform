@@ -23,7 +23,7 @@
 	>
 		<a
 			href={resolve('/')}
-			class="grid aspect-square h-10 place-items-center rounded-[1.25rem] bg-[#f2f1ec] text-[#101111] shadow-[0_8px_22px_rgba(0,0,0,0.22)]"
+			class="grid aspect-square h-10 place-items-center rounded-[14px] bg-[#f2f1ec] text-[#101111] shadow-[0_8px_22px_rgba(0,0,0,0.22)]"
 			aria-label="Go home"
 		>
 			<Icon icon="lucide:graduation-cap" width="19" height="19" />
@@ -50,7 +50,7 @@
 			{#if user}
 				<a
 					href={resolve('/profile')}
-					class="grid aspect-square h-10 place-items-center rounded-[1.25rem] bg-[var(--accent)] text-sm font-black text-[#182107] shadow-[0_8px_22px_rgba(184,255,53,0.18)]"
+					class="grid aspect-square h-10 place-items-center rounded-[14px] bg-[var(--accent)] text-sm font-black text-[#182107] shadow-[0_8px_22px_rgba(184,255,53,0.18)]"
 					aria-label="Open profile"
 				>
 					{initials}
