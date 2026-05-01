@@ -23,6 +23,10 @@ One slice at time. Ship working code. Check before next slice.
 - Demo routes exist.
 - DB/auth files exist.
 - Slice 1 real shell done.
+- Slice 2 course schema/data done.
+- Slice 3 course flow done.
+- Slice 4 lesson progress done.
+- Slice 5 admin done.
 - `bun run check` passes.
 - `bun run lint` passes.
 

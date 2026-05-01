@@ -1,33 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import Icon from '@iconify/svelte';
+	import type { PageData } from './$types';
 
-	const courseCards = [
-		{
-			title: 'SvelteKit Core',
-			description: 'Routes, actions, auth, loading data, and deploy flow.',
-			meta: '18 lessons',
-			accent: 'bg-[var(--accent-2)]',
-			icon: 'lucide:braces',
-			progress: 72
-		},
-		{
-			title: 'Course Progress',
-			description: 'Track lesson completion, active runs, and next steps.',
-			meta: '0 started',
-			accent: 'bg-[var(--accent)]',
-			icon: 'lucide:chart-no-axes-column-increasing',
-			progress: 38
-		},
-		{
-			title: 'Quiz Practice',
-			description: 'Answer checks, attempts, and results that expose weak spots.',
-			meta: '34 quizzes',
-			accent: 'bg-[#f2f1ec]',
-			icon: 'lucide:badge-check',
-			progress: 54
-		}
-	];
+	let { data }: { data: PageData } = $props();
+	const accents = ['bg-[var(--accent-2)]', 'bg-[var(--accent)]', 'bg-[#f2f1ec]'];
 </script>
 
 <svelte:head>
@@ -73,36 +50,48 @@
 </section>
 
 <section class="pb-6">
-	<div class="grid gap-5 md:grid-cols-3">
-		{#each courseCards as card (card.title)}
-			<article
-				class="soft-panel highlight-card relative flex h-full flex-col overflow-hidden p-6 transition"
-			>
-				<div class="mb-8 flex items-start gap-4">
-					<span
-						class={`grid h-12 w-12 min-w-12 shrink-0 place-items-center rounded-[34%] ${card.accent} text-zinc-950 shadow-lg shadow-black/25`}
-					>
-						<Icon icon={card.icon} width="22" height="22" class="size-5.5 max-w-none shrink-0" />
-					</span>
-					<div class="min-w-0">
-						<h2 class="font-black text-white">{card.title}</h2>
-						<p class="mt-1 text-sm leading-5 text-zinc-500">{card.description}</p>
+	{#if data.courses.length === 0}
+		<div class="soft-panel p-6 text-center text-zinc-400">
+			No published courses yet. Admin can create first course.
+		</div>
+	{:else}
+		<div class="grid gap-5 md:grid-cols-3">
+			{#each data.courses.slice(0, 3) as course, index (course.id)}
+				<article
+					class="soft-panel highlight-card relative flex h-full flex-col overflow-hidden p-6 transition"
+				>
+					<div class="mb-8 flex items-start gap-4">
+						<span
+							class={`grid h-12 w-12 min-w-12 shrink-0 place-items-center rounded-[16px] ${accents[index % accents.length]} text-zinc-950 shadow-lg shadow-black/25`}
+						>
+							<Icon
+								icon="lucide:book-marked"
+								width="22"
+								height="22"
+								class="size-5.5 max-w-none shrink-0"
+							/>
+						</span>
+						<div class="min-w-0">
+							<h2 class="font-black text-white">{course.title}</h2>
+							<p class="mt-1 text-sm leading-5 text-zinc-500">{course.description}</p>
+						</div>
 					</div>
-				</div>
 
-				<div class="mt-auto space-y-2">
-					<div class="h-2 overflow-hidden rounded-full bg-white/8">
-						<div
-							class="h-full rounded-full bg-[var(--accent)]"
-							style={`width: ${card.progress}%`}
-						></div>
+					<div class="mt-auto space-y-2">
+						<div class="h-2 overflow-hidden rounded-full bg-white/8">
+							<div class="h-full w-1/3 rounded-full bg-[var(--accent)]"></div>
+						</div>
+						<div class="flex items-center justify-between text-sm font-semibold text-zinc-500">
+							<span
+								>{course.modules.reduce((total, module) => total + module.lessons.length, 0)} lessons</span
+							>
+							<a href={resolve(`/courses/${course.slug}`)} class="text-zinc-100 hover:text-white"
+								>Open</a
+							>
+						</div>
 					</div>
-					<div class="flex items-center justify-between text-sm font-semibold text-zinc-500">
-						<span>{card.meta}</span>
-						<span>{card.progress}%</span>
-					</div>
-				</div>
-			</article>
-		{/each}
-	</div>
+				</article>
+			{/each}
+		</div>
+	{/if}
 </section>

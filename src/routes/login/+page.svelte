@@ -11,24 +11,7 @@
 	<title>Login | Course Forge</title>
 </svelte:head>
 
-<section class="mx-auto grid max-w-4xl gap-6 py-8 md:grid-cols-[0.9fr_1.1fr] md:items-center">
-	<aside class="soft-panel relative overflow-hidden p-6">
-		<div
-			class="absolute top-10 -right-12 size-36 rounded-[34%] bg-[var(--accent-2)]/18 blur-2xl"
-		></div>
-		<div class="relative space-y-5">
-			<span class="grid size-14 place-items-center rounded-[34%] bg-[#f2f1ec] text-zinc-950">
-				<Icon icon="lucide:lock-keyhole" width="26" height="26" />
-			</span>
-			<div>
-				<h1 class="text-4xl font-black tracking-[-0.045em] text-white">Back to lessons.</h1>
-				<p class="mt-3 leading-7 text-zinc-400">
-					Sign in to keep lesson progress, quiz attempts, and course state tied to you.
-				</p>
-			</div>
-		</div>
-	</aside>
-
+<section class="mx-auto max-w-md space-y-4 py-8">
 	<form method="POST" class="soft-panel space-y-5 p-6" use:enhance>
 		<label class="block space-y-2 text-sm font-medium text-zinc-300">
 			<span>Email</span>
@@ -75,4 +58,23 @@
 			>
 		</p>
 	</form>
+
+	<aside class="soft-panel relative overflow-hidden p-6">
+		<div
+			class="absolute top-10 -right-12 size-36 rounded-[34%] bg-[var(--accent-2)]/18 blur-2xl"
+		></div>
+		<div class="relative flex gap-4">
+			<span
+				class="grid size-12 shrink-0 place-items-center rounded-[16px] bg-[#f2f1ec] text-zinc-950"
+			>
+				<Icon icon="lucide:lock-keyhole" width="22" height="22" />
+			</span>
+			<div>
+				<h1 class="text-2xl font-black tracking-[-0.04em] text-white">Back to lessons.</h1>
+				<p class="mt-2 leading-6 text-zinc-400">
+					Sign in to keep lesson progress, quiz attempts, and course state tied to you.
+				</p>
+			</div>
+		</div>
+	</aside>
 </section>

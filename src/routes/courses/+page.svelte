@@ -1,32 +1,11 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Icon from '@iconify/svelte';
+	import type { PageData } from './$types';
 
-	const courses = [
-		{
-			title: 'SvelteKit Core',
-			description: 'Build pages, protect data, handle form actions, ship production routes.',
-			lessons: 18,
-			level: 'Beginner',
-			accent: 'bg-[var(--accent-2)]',
-			glow: 'bg-[var(--accent-2)]/18'
-		},
-		{
-			title: 'Drizzle + Neon',
-			description: 'Model course data with strict schemas, migrations, and safe query flow.',
-			lessons: 14,
-			level: 'Intermediate',
-			accent: 'bg-[var(--accent)]',
-			glow: 'bg-[var(--accent)]/12'
-		},
-		{
-			title: 'Auth To Admin',
-			description: 'Session guards, admin checks, and failure paths that do not leak state.',
-			lessons: 12,
-			level: 'Practical',
-			accent: 'bg-[#f2f1ec]',
-			glow: 'bg-white/10'
-		}
-	];
+	let { data }: { data: PageData } = $props();
+	const accents = ['bg-[var(--accent-2)]', 'bg-[var(--accent)]', 'bg-[#f2f1ec]'];
+	const glows = ['bg-[var(--accent-2)]/18', 'bg-[var(--accent)]/12', 'bg-white/10'];
 </script>
 
 <svelte:head>
@@ -36,37 +15,53 @@
 <section class="mx-auto max-w-3xl space-y-3 text-center">
 	<p class="text-zinc-500">Catalog</p>
 	<h1 class="text-4xl font-black tracking-[-0.045em] text-white sm:text-5xl">Pick next course.</h1>
-	<p class="text-zinc-400">Static starter catalog now. Database-backed courses come next slice.</p>
+	<p class="text-zinc-400">Published courses from database.</p>
 </section>
 
-<section class="mt-10 grid gap-4 md:grid-cols-2">
-	{#each courses as course (course.title)}
-		<article class="soft-panel highlight-card group relative overflow-hidden p-5 transition">
-			<div
-				class={`absolute top-8 -left-8 size-28 rounded-[34%] ${course.glow} blur-2xl transition group-hover:opacity-80`}
-			></div>
-			<div class="relative flex gap-5">
-				<span
-					class={`grid h-14 w-14 min-w-14 shrink-0 place-items-center rounded-[34%] ${course.accent} text-zinc-950 shadow-lg shadow-black/30`}
-				>
-					<Icon
-						icon="lucide:book-marked"
-						width="24"
-						height="24"
-						class="h-6 w-6 max-w-none shrink-0"
-					/>
-				</span>
-				<div class="min-w-0 space-y-3">
-					<div>
-						<h2 class="text-xl font-bold text-white">{course.title}</h2>
-						<p class="mt-1 leading-6 text-zinc-500">{course.description}</p>
-					</div>
-					<div class="flex flex-wrap gap-2 text-sm text-zinc-300">
-						<span class="rounded-full bg-white/7 px-3 py-1">{course.lessons} lessons</span>
-						<span class="rounded-full bg-white/7 px-3 py-1">{course.level}</span>
+{#if data.courses.length === 0}
+	<section class="soft-panel mt-10 p-8 text-center text-zinc-400">
+		No published courses yet.
+	</section>
+{:else}
+	<section class="mt-10 grid gap-4 md:grid-cols-2">
+		{#each data.courses as course, index (course.id)}
+			<article class="soft-panel highlight-card group relative overflow-hidden p-5 transition">
+				<div
+					class={`absolute top-8 -left-8 size-28 rounded-[34%] ${glows[index % glows.length]} blur-2xl transition group-hover:opacity-80`}
+				></div>
+				<div class="relative flex gap-5">
+					<span
+						class={`grid h-14 w-14 min-w-14 shrink-0 place-items-center rounded-[18px] ${accents[index % accents.length]} text-zinc-950 shadow-lg shadow-black/30`}
+					>
+						<Icon
+							icon="lucide:book-marked"
+							width="24"
+							height="24"
+							class="h-6 w-6 max-w-none shrink-0"
+						/>
+					</span>
+					<div class="min-w-0 space-y-3">
+						<div>
+							<h2 class="text-xl font-bold text-white">{course.title}</h2>
+							<p class="mt-1 leading-6 text-zinc-500">{course.description}</p>
+						</div>
+						<div class="flex flex-wrap gap-2 text-sm text-zinc-300">
+							<span class="rounded-full bg-white/7 px-3 py-1">
+								{course.modules.reduce((total, module) => total + module.lessons.length, 0)} lessons
+							</span>
+							<span class="rounded-full bg-white/7 px-3 py-1">
+								{course.modules.length} modules
+							</span>
+							<a
+								href={resolve(`/courses/${course.slug}`)}
+								class="rounded-full bg-white/90 px-3 py-1 font-bold text-zinc-950"
+							>
+								Open
+							</a>
+						</div>
 					</div>
 				</div>
-			</div>
-		</article>
-	{/each}
-</section>
+			</article>
+		{/each}
+	</section>
+{/if}
