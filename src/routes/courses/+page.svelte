@@ -25,21 +25,30 @@
 {:else}
 	<section class="mt-10 grid gap-4 md:grid-cols-2">
 		{#each data.courses as course, index (course.id)}
+			{@const progress = data.progressByCourse[course.id]}
 			<article class="soft-panel highlight-card group relative overflow-hidden p-5 transition">
 				<div
 					class={`absolute top-8 -left-8 size-28 rounded-[34%] ${glows[index % glows.length]} blur-2xl transition group-hover:opacity-80`}
 				></div>
 				<div class="relative flex gap-5">
-					<span
-						class={`grid h-14 w-14 min-w-14 shrink-0 place-items-center rounded-[18px] ${accents[index % accents.length]} text-zinc-950 shadow-lg shadow-black/30`}
-					>
-						<Icon
-							icon="lucide:book-marked"
-							width="24"
-							height="24"
-							class="h-6 w-6 max-w-none shrink-0"
+					{#if course.imageUrl}
+						<img
+							src={course.imageUrl}
+							alt=""
+							class="h-14 w-14 min-w-14 shrink-0 rounded-[18px] object-cover shadow-lg shadow-black/30"
 						/>
-					</span>
+					{:else}
+						<span
+							class={`grid h-14 w-14 min-w-14 shrink-0 place-items-center rounded-[18px] ${accents[index % accents.length]} text-zinc-950 shadow-lg shadow-black/30`}
+						>
+							<Icon
+								icon="lucide:book-marked"
+								width="24"
+								height="24"
+								class="h-6 w-6 max-w-none shrink-0"
+							/>
+						</span>
+					{/if}
 					<div class="min-w-0 space-y-3">
 						<div>
 							<h2 class="text-xl font-bold text-white">{course.title}</h2>
@@ -47,7 +56,7 @@
 						</div>
 						<div class="flex flex-wrap gap-2 text-sm text-zinc-300">
 							<span class="rounded-full bg-white/7 px-3 py-1">
-								{course.modules.reduce((total, module) => total + module.lessons.length, 0)} lessons
+								{progress?.completedCount ?? 0} / {progress?.totalCount ?? 0} lessons
 							</span>
 							<span class="rounded-full bg-white/7 px-3 py-1">
 								{course.modules.length} modules

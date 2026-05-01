@@ -1,8 +1,8 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { and, eq } from 'drizzle-orm';
-import { getCourseBySlug } from '$lib/server/course-data';
+import { getCourseBySlug, getProgressByCourse } from '$lib/server/course-data';
 import { db } from '$lib/server/db';
-import { enrollments, lessonProgress } from '$lib/server/db/schema';
+import { enrollments } from '$lib/server/db/schema';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
@@ -13,15 +13,14 @@ export const load: PageServerLoad = async (event) => {
 				where: and(eq(enrollments.userId, userId), eq(enrollments.courseId, course.id))
 			})
 		: null;
-	const progress = userId
-		? await db.query.lessonProgress.findMany({ where: eq(lessonProgress.userId, userId) })
-		: [];
-	const lessonIds = new Set(
-		course.modules.flatMap((module) => module.lessons.map((lesson) => lesson.id))
-	);
-	const completedCount = progress.filter((row) => lessonIds.has(row.lessonId)).length;
+	const progressByCourse = await getProgressByCourse(userId, [course]);
+	const progress = progressByCourse.get(course.id) ?? {
+		completedCount: 0,
+		totalCount: 0,
+		percent: 0
+	};
 
-	return { course, enrolled: Boolean(enrollment), completedCount };
+	return { course, enrolled: Boolean(enrollment), progress };
 };
 
 export const actions: Actions = {

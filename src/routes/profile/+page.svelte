@@ -4,11 +4,14 @@
 
 	let { data }: { data: PageData } = $props();
 
-	const progress = [
-		{ label: 'Lessons complete', value: '0 / 86' },
-		{ label: 'Quiz attempts', value: '0' },
-		{ label: 'Active course', value: 'None' }
-	];
+	let stats = $derived([
+		{
+			label: 'Lessons complete',
+			value: `${data.stats.lessonTotals.completed} / ${data.stats.lessonTotals.total}`
+		},
+		{ label: 'Enrolled courses', value: data.stats.enrolledCount.toString() },
+		{ label: 'Active course', value: data.stats.activeCourse }
+	]);
 </script>
 
 <svelte:head>
@@ -55,10 +58,35 @@
 </section>
 
 <section class="grid gap-3 sm:grid-cols-3">
-	{#each progress as item (item.label)}
+	{#each stats as item (item.label)}
 		<article class="soft-panel p-5">
 			<p class="text-2xl font-black tracking-[-0.04em] text-white">{item.value}</p>
 			<p class="mt-1 text-sm text-zinc-500">{item.label}</p>
 		</article>
 	{/each}
+</section>
+
+<section class="mt-5 space-y-3">
+	<h2 class="text-xl font-black text-white">Your courses</h2>
+	{#if data.enrolledCourses.length === 0}
+		<div class="soft-panel p-5 text-zinc-400">No enrolled courses yet.</div>
+	{:else}
+		{#each data.enrolledCourses as course (course.id)}
+			<article class="soft-panel p-5">
+				<div class="flex items-start justify-between gap-4">
+					<div>
+						<h3 class="font-black text-white">{course.title}</h3>
+						<p class="mt-1 text-sm text-zinc-500">{course.description}</p>
+					</div>
+					<p class="shrink-0 text-sm font-bold text-[var(--accent)]">{course.progress.percent}%</p>
+				</div>
+				<div class="mt-4 h-2 overflow-hidden rounded-full bg-white/8">
+					<div
+						class="h-full rounded-full bg-[var(--accent)]"
+						style={`width: ${course.progress.percent}%`}
+					></div>
+				</div>
+			</article>
+		{/each}
+	{/if}
 </section>

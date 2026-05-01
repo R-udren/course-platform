@@ -5,12 +5,8 @@
 	import type { ActionData, PageData } from './$types';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
-	let lessonCount = $derived(
-		data.course.modules.reduce((total, module) => total + module.lessons.length, 0)
-	);
-	let progress = $derived(
-		lessonCount === 0 ? 0 : Math.round((data.completedCount / lessonCount) * 100)
-	);
+	let lessonCount = $derived(data.progress.totalCount);
+	let progress = $derived(data.progress.percent);
 </script>
 
 <svelte:head>
@@ -18,6 +14,13 @@
 </svelte:head>
 
 <section class="soft-panel relative overflow-hidden p-6 md:p-8">
+	{#if data.course.imageUrl}
+		<img
+			src={data.course.imageUrl}
+			alt=""
+			class="absolute inset-0 h-full w-full object-cover opacity-12"
+		/>
+	{/if}
 	<div class="absolute top-8 -right-16 size-44 rounded-[34%] bg-[var(--accent)]/12 blur-3xl"></div>
 	<div class="relative max-w-2xl space-y-5">
 		<a href={resolve('/courses')} class="nav-pill inline-flex bg-white/7 px-3 py-1.5 text-sm">
@@ -36,7 +39,9 @@
 			<div class="h-2 overflow-hidden rounded-full bg-white/8">
 				<div class="h-full rounded-full bg-[var(--accent)]" style={`width: ${progress}%`}></div>
 			</div>
-			<p class="text-sm text-zinc-500">{progress}% complete</p>
+			<p class="text-sm text-zinc-500">
+				{data.progress.completedCount} / {lessonCount} lessons complete · {progress}%
+			</p>
 		</div>
 
 		{#if data.enrolled}

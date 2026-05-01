@@ -57,20 +57,29 @@
 	{:else}
 		<div class="grid gap-5 md:grid-cols-3">
 			{#each data.courses.slice(0, 3) as course, index (course.id)}
+				{@const progress = data.progressByCourse[course.id]}
 				<article
 					class="soft-panel highlight-card relative flex h-full flex-col overflow-hidden p-6 transition"
 				>
 					<div class="mb-8 flex items-start gap-4">
-						<span
-							class={`grid h-12 w-12 min-w-12 shrink-0 place-items-center rounded-[16px] ${accents[index % accents.length]} text-zinc-950 shadow-lg shadow-black/25`}
-						>
-							<Icon
-								icon="lucide:book-marked"
-								width="22"
-								height="22"
-								class="size-5.5 max-w-none shrink-0"
+						{#if course.imageUrl}
+							<img
+								src={course.imageUrl}
+								alt=""
+								class="h-12 w-12 min-w-12 shrink-0 rounded-[16px] object-cover shadow-lg shadow-black/25"
 							/>
-						</span>
+						{:else}
+							<span
+								class={`grid h-12 w-12 min-w-12 shrink-0 place-items-center rounded-[16px] ${accents[index % accents.length]} text-zinc-950 shadow-lg shadow-black/25`}
+							>
+								<Icon
+									icon="lucide:book-marked"
+									width="22"
+									height="22"
+									class="size-5.5 max-w-none shrink-0"
+								/>
+							</span>
+						{/if}
 						<div class="min-w-0">
 							<h2 class="font-black text-white">{course.title}</h2>
 							<p class="mt-1 text-sm leading-5 text-zinc-500">{course.description}</p>
@@ -79,12 +88,13 @@
 
 					<div class="mt-auto space-y-2">
 						<div class="h-2 overflow-hidden rounded-full bg-white/8">
-							<div class="h-full w-1/3 rounded-full bg-[var(--accent)]"></div>
+							<div
+								class="h-full rounded-full bg-[var(--accent)]"
+								style={`width: ${progress?.percent ?? 0}%`}
+							></div>
 						</div>
 						<div class="flex items-center justify-between text-sm font-semibold text-zinc-500">
-							<span
-								>{course.modules.reduce((total, module) => total + module.lessons.length, 0)} lessons</span
-							>
+							<span>{progress?.completedCount ?? 0} / {progress?.totalCount ?? 0} lessons</span>
 							<a href={resolve(`/courses/${course.slug}`)} class="text-zinc-100 hover:text-white"
 								>Open</a
 							>
