@@ -45,21 +45,12 @@
 			<Icon icon="lucide:chevron-right" width="14" height="14" class="size-3.5 shrink-0" />
 		</a>
 
-		<h1 class="text-4xl font-black tracking-[-0.05em] text-white sm:text-5xl">
-			Welcome to
-			<span class="inline-flex items-center gap-3">
-				<span
-					class="grid size-11 place-items-center rounded-[34%] bg-[var(--accent-2)] text-white shadow-lg shadow-black/30"
-				>
-					<Icon icon="lucide:book-open-check" width="24" height="24" class="size-6 shrink-0" />
-				</span>
-				Course Forge
-			</span>
+		<h1 class="max-w-3xl text-4xl font-black tracking-[-0.05em] text-white sm:text-5xl">
+			Master focused courses without dashboard noise.
 		</h1>
 
 		<p class="mt-4 max-w-xl text-lg leading-8 text-zinc-500">
-			Focused lessons, steady progress, and quiz checks for students who want clean learning without
-			dashboard noise.
+			Follow structured lessons, track progress, and use quizzes to see what needs more practice.
 		</p>
 
 		<div class="mt-7 flex flex-wrap items-center justify-center gap-2">
@@ -84,17 +75,14 @@
 <section class="pb-6">
 	<div class="grid gap-5 md:grid-cols-3">
 		{#each courseCards as card (card.title)}
-			<article class="soft-panel highlight-card relative overflow-hidden p-6 transition">
+			<article
+				class="soft-panel highlight-card relative flex h-full flex-col overflow-hidden p-6 transition"
+			>
 				<div class="mb-8 flex items-start gap-4">
 					<span
 						class={`grid h-12 w-12 min-w-12 shrink-0 place-items-center rounded-[34%] ${card.accent} text-zinc-950 shadow-lg shadow-black/25`}
 					>
-						<Icon
-							icon={card.icon}
-							width="22"
-							height="22"
-							class="h-[22px] w-[22px] max-w-none shrink-0"
-						/>
+						<Icon icon={card.icon} width="22" height="22" class="size-5.5 max-w-none shrink-0" />
 					</span>
 					<div class="min-w-0">
 						<h2 class="font-black text-white">{card.title}</h2>
@@ -102,7 +90,7 @@
 					</div>
 				</div>
 
-				<div class="space-y-2">
+				<div class="mt-auto space-y-2">
 					<div class="h-2 overflow-hidden rounded-full bg-white/8">
 						<div
 							class="h-full rounded-full bg-[var(--accent)]"
