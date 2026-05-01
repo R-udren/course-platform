@@ -41,19 +41,15 @@
 		{/each}
 	</nav>
 
-	<div class="flex items-center gap-2">
+	<div class="mr-2 flex items-center gap-2">
 		{#if user}
-			<a href={resolve('/profile')} class="nav-pill hidden px-3 py-2 text-sm font-medium sm:block">
-				{user.name || 'Profile'}
+			<a
+				href={resolve('/profile')}
+				class="grid size-10 place-items-center rounded-2xl bg-cyan-400/15 text-cyan-100 ring-1 ring-cyan-300/20 transition hover:bg-cyan-300/25"
+				aria-label="Open profile"
+			>
+				<span class="text-sm font-bold">{initials}</span>
 			</a>
-			<form method="POST" action={resolve('/logout')}>
-				<button
-					class="grid size-10 place-items-center rounded-[1rem] bg-cyan-400/15 text-cyan-100 ring-1 ring-cyan-300/20 transition hover:bg-cyan-300/25"
-					aria-label="Sign out"
-				>
-					<span class="text-sm font-bold">{initials}</span>
-				</button>
-			</form>
 		{:else}
 			<a href={resolve('/login')} class="nav-pill px-3 py-2 text-sm font-medium">Login</a>
 			<a href={resolve('/register')} class="button-primary px-3 py-2 text-sm">Join</a>
