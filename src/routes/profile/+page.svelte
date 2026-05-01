@@ -16,11 +16,13 @@
 </svelte:head>
 
 <section class="grid gap-5 py-8 lg:grid-cols-[1fr_0.8fr]">
-	<article class="soft-panel relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
-		<div class="absolute top-10 -right-10 size-44 rounded-[3rem] bg-cyan-300/16 blur-2xl"></div>
+	<article class="soft-panel relative overflow-hidden p-6 sm:p-8">
+		<div
+			class="absolute top-10 -right-10 size-44 rounded-[34%] bg-[var(--accent-2)]/16 blur-2xl"
+		></div>
 		<div class="relative flex flex-col gap-6 sm:flex-row sm:items-center">
 			<div
-				class="grid size-24 place-items-center rounded-[1.8rem] bg-zinc-100 text-3xl font-black text-zinc-950 shadow-2xl shadow-black/30"
+				class="grid size-24 place-items-center rounded-[34%] bg-[var(--accent)] text-3xl font-black text-zinc-950 shadow-2xl shadow-black/30"
 			>
 				{(data.user.name || 'U').slice(0, 1).toUpperCase()}
 			</div>
@@ -37,7 +39,7 @@
 	<form
 		method="POST"
 		action="/logout"
-		class="soft-panel flex items-center justify-between gap-4 rounded-[2rem] p-6"
+		class="soft-panel flex items-center justify-between gap-4 p-6"
 	>
 		<div>
 			<p class="font-bold text-white">End session</p>
@@ -54,7 +56,7 @@
 
 <section class="grid gap-3 sm:grid-cols-3">
 	{#each progress as item (item.label)}
-		<article class="soft-panel rounded-[1.6rem] p-5">
+		<article class="soft-panel p-5">
 			<p class="text-2xl font-black tracking-[-0.04em] text-white">{item.value}</p>
 			<p class="mt-1 text-sm text-zinc-500">{item.label}</p>
 		</article>

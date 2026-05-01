@@ -2,123 +2,119 @@
 	import { resolve } from '$app/paths';
 	import Icon from '@iconify/svelte';
 
-	const stats = [
-		{ label: 'Courses', value: '12' },
-		{ label: 'Lessons', value: '86' },
-		{ label: 'Quizzes', value: '34' }
-	];
-
-	const tracks = [
+	const courseCards = [
 		{
 			title: 'SvelteKit Core',
-			description: 'Routing, loading, actions, auth, and deploy basics.',
-			accent: 'from-cyan-300/35 to-emerald-400/10',
+			description: 'Routes, actions, auth, loading data, and deploy flow.',
+			meta: '18 lessons',
+			accent: 'bg-[var(--accent-2)]',
+			icon: 'lucide:braces',
 			progress: 72
 		},
 		{
-			title: 'Postgres Data',
-			description: 'Schema design, Drizzle queries, migrations, and checks.',
-			accent: 'from-rose-300/30 to-orange-400/10',
-			progress: 44
+			title: 'Course Progress',
+			description: 'Track lesson completion, active runs, and next steps.',
+			meta: '0 started',
+			accent: 'bg-[var(--accent)]',
+			icon: 'lucide:chart-no-axes-column-increasing',
+			progress: 38
+		},
+		{
+			title: 'Quiz Practice',
+			description: 'Answer checks, attempts, and results that expose weak spots.',
+			meta: '34 quizzes',
+			accent: 'bg-[#f2f1ec]',
+			icon: 'lucide:badge-check',
+			progress: 54
 		}
 	];
 </script>
 
 <svelte:head>
 	<title>Course Forge</title>
-	<meta
-		name="description"
-		content="Dark course platform shell for lessons, progress, and quizzes."
-	/>
+	<meta name="description" content="Focused course platform for lessons, progress, and quizzes." />
 </svelte:head>
 
-<section class="grid gap-8 py-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-16">
-	<div class="space-y-7">
-		<div
-			class="inline-flex items-center gap-2 rounded-[1rem] border border-white/10 bg-white/6 px-3 py-2 text-sm text-zinc-300 shadow-xl shadow-black/20"
-		>
-			<Icon icon="lucide:sparkles" width="16" height="16" class="text-cyan-200" />
-			Learn. Track. Pass.
-		</div>
+<section class="relative min-h-[34rem]">
+	<div
+		class="mx-auto flex min-h-[34rem] max-w-3xl flex-col items-center justify-center px-6 py-24 text-center"
+	>
+		<a href={resolve('/courses')} class="nav-pill mb-5 bg-white/7 px-3 py-1.5 text-xs font-bold">
+			<span class="text-[var(--accent)]">✱</span>
+			New course path
+			<Icon icon="lucide:chevron-right" width="14" height="14" class="size-3.5 shrink-0" />
+		</a>
 
-		<div class="space-y-4">
-			<h1
-				class="max-w-3xl text-5xl font-black tracking-[-0.05em] text-white sm:text-6xl lg:text-7xl"
-			>
-				Course platform with quiet focus.
-			</h1>
-			<p class="max-w-xl text-lg leading-8 text-zinc-400">
-				Browse courses, finish lessons, prove knowledge with quizzes. No noise. Progress visible at
-				glance.
-			</p>
-		</div>
+		<h1 class="text-4xl font-black tracking-[-0.05em] text-white sm:text-5xl">
+			Welcome to
+			<span class="inline-flex items-center gap-3">
+				<span
+					class="grid size-11 place-items-center rounded-[34%] bg-[var(--accent-2)] text-white shadow-lg shadow-black/30"
+				>
+					<Icon icon="lucide:book-open-check" width="24" height="24" class="size-6 shrink-0" />
+				</span>
+				Course Forge
+			</span>
+		</h1>
 
-		<div class="flex flex-col gap-3 sm:flex-row">
+		<p class="mt-4 max-w-xl text-lg leading-8 text-zinc-500">
+			Focused lessons, steady progress, and quiz checks for students who want clean learning without
+			dashboard noise.
+		</p>
+
+		<div class="mt-7 flex flex-wrap items-center justify-center gap-2">
 			<a
 				href={resolve('/courses')}
-				class="button-primary inline-flex items-center justify-center gap-2 px-5 py-3"
+				class="button-primary inline-flex items-center gap-2 px-4 py-2 text-sm"
 			>
-				Explore courses
-				<Icon icon="lucide:arrow-right" width="18" height="18" />
+				Browse courses
+				<Icon icon="lucide:server" width="16" height="16" class="size-4 shrink-0" />
 			</a>
 			<a
 				href={resolve('/register')}
-				class="button-muted inline-flex items-center justify-center px-5 py-3"
+				class="button-muted inline-flex items-center gap-2 px-4 py-2 text-sm"
 			>
-				Create account
+				Join free
+				<Icon icon="lucide:users" width="16" height="16" class="size-4 shrink-0" />
 			</a>
 		</div>
 	</div>
-
-	<aside class="soft-panel relative overflow-hidden rounded-[2rem] p-4 sm:p-5">
-		<div class="absolute top-8 -left-12 size-40 rounded-[3rem] bg-cyan-300/20 blur-2xl"></div>
-		<div class="absolute -right-10 bottom-8 size-36 rounded-[3rem] bg-rose-300/20 blur-2xl"></div>
-
-		<div class="relative space-y-4">
-			<div class="flex items-center justify-between rounded-[1.5rem] bg-black/20 p-3">
-				<div>
-					<p class="text-sm text-zinc-400">Current run</p>
-					<p class="font-bold text-white">Foundations</p>
-				</div>
-				<div class="grid size-12 place-items-center rounded-[1.2rem] bg-white text-zinc-950">
-					<Icon icon="lucide:play" width="21" height="21" />
-				</div>
-			</div>
-
-			{#each tracks as track (track.title)}
-				<article
-					class="rounded-[1.7rem] border border-white/8 bg-[#252525]/90 p-4 shadow-xl shadow-black/20"
-				>
-					<div class={`mb-4 h-24 rounded-[1.4rem] bg-gradient-to-br ${track.accent} p-4`}>
-						<span
-							class="grid size-12 place-items-center rounded-[1rem] bg-black/25 text-white shadow-inner"
-						>
-							<Icon icon="lucide:book-open-check" width="22" height="22" />
-						</span>
-					</div>
-					<div class="flex items-start justify-between gap-4">
-						<div>
-							<h2 class="font-bold text-white">{track.title}</h2>
-							<p class="mt-1 text-sm leading-6 text-zinc-500">{track.description}</p>
-						</div>
-						<span class="rounded-full bg-white/7 px-2.5 py-1 text-sm font-semibold text-zinc-300"
-							>{track.progress}%</span
-						>
-					</div>
-					<div class="mt-4 h-2 overflow-hidden rounded-full bg-white/7">
-						<div class="h-full rounded-full bg-cyan-300" style={`width: ${track.progress}%`}></div>
-					</div>
-				</article>
-			{/each}
-		</div>
-	</aside>
 </section>
 
-<section class="grid gap-3 sm:grid-cols-3">
-	{#each stats as stat (stat.label)}
-		<article class="soft-panel rounded-[1.6rem] p-5">
-			<p class="text-3xl font-black tracking-[-0.04em] text-white">{stat.value}</p>
-			<p class="mt-1 text-sm text-zinc-500">{stat.label} ready for first content slice</p>
-		</article>
-	{/each}
+<section class="pb-6">
+	<div class="grid gap-5 md:grid-cols-3">
+		{#each courseCards as card (card.title)}
+			<article class="soft-panel highlight-card relative overflow-hidden p-6 transition">
+				<div class="mb-8 flex items-start gap-4">
+					<span
+						class={`grid h-12 w-12 min-w-12 shrink-0 place-items-center rounded-[34%] ${card.accent} text-zinc-950 shadow-lg shadow-black/25`}
+					>
+						<Icon
+							icon={card.icon}
+							width="22"
+							height="22"
+							class="h-[22px] w-[22px] max-w-none shrink-0"
+						/>
+					</span>
+					<div class="min-w-0">
+						<h2 class="font-black text-white">{card.title}</h2>
+						<p class="mt-1 text-sm leading-5 text-zinc-500">{card.description}</p>
+					</div>
+				</div>
+
+				<div class="space-y-2">
+					<div class="h-2 overflow-hidden rounded-full bg-white/8">
+						<div
+							class="h-full rounded-full bg-[var(--accent)]"
+							style={`width: ${card.progress}%`}
+						></div>
+					</div>
+					<div class="flex items-center justify-between text-sm font-semibold text-zinc-500">
+						<span>{card.meta}</span>
+						<span>{card.progress}%</span>
+					</div>
+				</div>
+			</article>
+		{/each}
+	</div>
 </section>

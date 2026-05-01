@@ -12,10 +12,12 @@
 </svelte:head>
 
 <section class="mx-auto grid max-w-4xl gap-6 py-8 md:grid-cols-[0.9fr_1.1fr] md:items-center">
-	<aside class="soft-panel relative overflow-hidden rounded-[2rem] p-6">
-		<div class="absolute top-10 -right-12 size-36 rounded-[2rem] bg-cyan-300/20 blur-2xl"></div>
+	<aside class="soft-panel relative overflow-hidden p-6">
+		<div
+			class="absolute top-10 -right-12 size-36 rounded-[34%] bg-[var(--accent-2)]/18 blur-2xl"
+		></div>
 		<div class="relative space-y-5">
-			<span class="grid size-14 place-items-center rounded-[1.2rem] bg-zinc-100 text-zinc-950">
+			<span class="grid size-14 place-items-center rounded-[34%] bg-[#f2f1ec] text-zinc-950">
 				<Icon icon="lucide:lock-keyhole" width="26" height="26" />
 			</span>
 			<div>
@@ -27,7 +29,7 @@
 		</div>
 	</aside>
 
-	<form method="POST" class="soft-panel space-y-5 rounded-[2rem] p-6" use:enhance>
+	<form method="POST" class="soft-panel space-y-5 p-6" use:enhance>
 		<label class="block space-y-2 text-sm font-medium text-zinc-300">
 			<span>Email</span>
 			<input
@@ -55,7 +57,7 @@
 
 		{#if form?.message}
 			<p
-				class="rounded-[1rem] border border-rose-300/20 bg-rose-300/10 px-4 py-3 text-sm text-rose-100"
+				class="rounded-[1rem] border border-[var(--danger-line)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger-text)]"
 			>
 				{form.message}
 			</p>

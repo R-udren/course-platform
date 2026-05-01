@@ -43,16 +43,14 @@
 
 	<div class="mr-2 flex items-center gap-2">
 		{#if user}
-			<a
-				href={resolve('/profile')}
-				class="grid size-10 place-items-center rounded-2xl bg-cyan-400/15 text-cyan-100 ring-1 ring-cyan-300/20 transition hover:bg-cyan-300/25"
-				aria-label="Open profile"
-			>
-				<span class="text-sm font-bold">{initials}</span>
+			<a href={resolve('/profile')} class="user-button max-w-[12rem]" aria-label="Open profile">
+				<span class="user-avatar size-10 shrink-0 text-sm">{initials}</span>
+				<span class="hidden min-w-0 sm:block">
+					<span class="block truncate text-sm font-bold">{user.name || 'Profile'}</span>
+				</span>
 			</a>
 		{:else}
 			<a href={resolve('/login')} class="nav-pill px-3 py-2 text-sm font-medium">Login</a>
-			<a href={resolve('/register')} class="button-primary px-3 py-2 text-sm">Join</a>
 		{/if}
 	</div>
 </header>

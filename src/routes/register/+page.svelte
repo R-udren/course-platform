@@ -12,16 +12,14 @@
 </svelte:head>
 
 <section class="mx-auto max-w-2xl py-8">
-	<form
-		method="POST"
-		class="soft-panel relative overflow-hidden rounded-[2rem] p-6 sm:p-8"
-		use:enhance
-	>
-		<div class="absolute top-12 -left-12 size-40 rounded-[3rem] bg-emerald-300/18 blur-2xl"></div>
+	<form method="POST" class="soft-panel relative overflow-hidden p-6 sm:p-8" use:enhance>
+		<div
+			class="absolute top-12 -left-12 size-40 rounded-[34%] bg-[var(--accent)]/13 blur-2xl"
+		></div>
 		<div class="relative space-y-6">
 			<div class="space-y-3 text-center">
 				<span
-					class="mx-auto grid size-14 place-items-center rounded-[1.2rem] bg-zinc-100 text-zinc-950"
+					class="mx-auto grid size-14 place-items-center rounded-[34%] bg-[#f2f1ec] text-zinc-950"
 				>
 					<Icon icon="lucide:user-plus" width="26" height="26" />
 				</span>
@@ -69,7 +67,7 @@
 
 			{#if form?.message}
 				<p
-					class="rounded-[1rem] border border-rose-300/20 bg-rose-300/10 px-4 py-3 text-sm text-rose-100"
+					class="rounded-[1rem] border border-[var(--danger-line)] bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--danger-text)]"
 				>
 					{form.message}
 				</p>
