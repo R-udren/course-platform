@@ -59,32 +59,6 @@ a {
 		linear-gradient(180deg, #171817 0%, #101110 100%);
 }
 
-.ambient {
-	pointer-events: none;
-	position: fixed;
-	z-index: 0;
-	filter: blur(60px);
-	opacity: 0.26;
-}
-
-.ambient-cyan {
-	top: 7rem;
-	right: 12%;
-	width: 18rem;
-	height: 18rem;
-	background: #22d3ee;
-	border-radius: 999px;
-}
-
-.ambient-ember {
-	bottom: 12rem;
-	left: 10%;
-	width: 15rem;
-	height: 15rem;
-	background: #fb7166;
-	border-radius: 999px;
-}
-
 .app-shell > header,
 .app-shell > main {
 	position: relative;
